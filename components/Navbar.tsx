@@ -5,18 +5,22 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { PROFILE, useApp } from '@/lib/store';
 
-const LINKS = [
+const BASE_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/jobs', label: 'Find Jobs' },
-  { href: '/resume', label: 'Resume' },
   { href: '/saved', label: 'Saved' },
   { href: '/profile', label: 'Profile' },
 ];
+
+const RESUME_LINK = { href: '/resume', label: 'Resume' };
 
 export default function Navbar() {
   const path = usePathname();
   const router = useRouter();
   const { loggedIn, logOut, photo } = useApp();
+  const links = loggedIn
+    ? [BASE_LINKS[0], BASE_LINKS[1], RESUME_LINK, BASE_LINKS[2], BASE_LINKS[3]]
+    : BASE_LINKS;
 
   return (
     <header className="nav">
@@ -27,7 +31,7 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}

@@ -1,7 +1,12 @@
+'use client';
+
 import Image from 'next/image';
-import PrimaryChoiceCard from '@/components/PrimaryChoiceCard';
+import Link from 'next/link';
+import { useApp } from '@/lib/store';
 
 export default function HomePage() {
+  const { loggedIn } = useApp();
+
   return (
     <>
       <section className="hero">
@@ -14,22 +19,30 @@ export default function HomePage() {
             <p style={{ fontSize: 19, maxWidth: '40ch', margin: '0 0 34px' }}>
               And know which ones are worth your time.
             </p>
-            <div className="stack" style={{ gap: 12, maxWidth: 470 }}>
-              <PrimaryChoiceCard
-                href="/jobs"
-                title="Find a Job"
-                text="Discover relevant jobs and see how well they match you."
-                iconBg="var(--blue-tint)"
-                icon={<span style={{ fontSize: 20, color: 'var(--blue)' }}>⌕</span>}
-              />
-              <PrimaryChoiceCard
-                href="/resume"
-                title="Build My Resume"
-                text="Create or upload your resume and improve your profile."
-                iconBg="var(--green-tint)"
-                icon={<span style={{ fontSize: 20, color: 'var(--green)' }}>▤</span>}
-              />
+            <div className="row" style={{ gap: 12, alignItems: 'center' }}>
+              <Link href="/jobs" className="btn btn-primary btn-lg">
+                Search Jobs
+              </Link>
+              {loggedIn ? (
+                <Link href="/resume" className="btn btn-ghost btn-lg">
+                  Build My Resume
+                </Link>
+              ) : (
+                <>
+                  <Link href="/login" className="btn btn-light btn-lg">
+                    Log in
+                  </Link>
+                  <Link href="/register" className="btn btn-ghost btn-lg">
+                    Create account
+                  </Link>
+                </>
+              )}
             </div>
+            {!loggedIn ? (
+              <p style={{ fontSize: 14, maxWidth: '46ch', margin: '18px 0 0' }}>
+                Create an account to save jobs, track applications, and see stronger matches.
+              </p>
+            ) : null}
           </div>
           <div style={{ display: 'grid', placeItems: 'center' }}>
             <Image

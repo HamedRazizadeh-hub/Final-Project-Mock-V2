@@ -14,6 +14,7 @@ type State = {
 };
 
 type Api = State & {
+  hydrated: boolean;
   logIn: () => void;
   logOut: () => void;
   toggleSave: (id: string) => void;
@@ -41,6 +42,7 @@ const Ctx = createContext<Api | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(initial);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     try {
@@ -48,21 +50,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (raw) setState((s) => ({ ...s, ...JSON.parse(raw) }));
     } catch {
       /* ignore */
+    } finally {
+      setHydrated(true);
     }
   }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     try {
       window.localStorage.setItem(KEY, JSON.stringify(state));
     } catch {
       /* ignore */
     }
-  }, [state]);
+  }, [hydrated, state]);
 
   const api = useMemo<Api>(() => {
     const patch = (p: Partial<State>) => setState((s) => ({ ...s, ...p }));
     return {
       ...state,
+      hydrated,
       logIn: () => patch({ loggedIn: true }),
       logOut: () => patch({ loggedIn: false }),
       toggleSave: (id) =>
@@ -86,7 +92,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       isSaved: (id) => Boolean(state.saved[id]),
       strength: Math.min(100, 40 + state.skills.length * 8),
     };
-  }, [state]);
+  }, [hydrated, state]);
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

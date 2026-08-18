@@ -1,14 +1,21 @@
 'use client';
 
-import { useState } from 'react';
-import PrimaryChoiceCard from '@/components/PrimaryChoiceCard';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import ResumeWizard from '@/components/ResumeWizard';
 import UploadCv from '@/components/UploadCv';
 import { useApp } from '@/lib/store';
 
 export default function ResumePage() {
   const [mode, setMode] = useState<'hub' | 'build' | 'upload'>('hub');
-  const { strength } = useApp();
+  const router = useRouter();
+  const { hydrated, loggedIn, strength } = useApp();
+
+  useEffect(() => {
+    if (hydrated && !loggedIn) router.replace('/login');
+  }, [hydrated, loggedIn, router]);
+
+  if (!hydrated || !loggedIn) return null;
 
   if (mode === 'build') return <ResumeWizard onExit={() => setMode('hub')} />;
   if (mode === 'upload') return <UploadCv onExit={() => setMode('hub')} />;
