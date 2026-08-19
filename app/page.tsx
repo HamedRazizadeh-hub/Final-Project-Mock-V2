@@ -44,14 +44,15 @@ export default function HomePage() {
               </p>
             ) : null}
           </div>
-          <div style={{ display: 'grid', placeItems: 'center' }}>
+          <div className="home-hero-art">
             <Image
-              src="/hero.png"
+              src="/hero-home.png"
               alt="A candidate reviewing job cards with match details on a laptop"
-              width={1040}
-              height={564}
+              width={1448}
+              height={1086}
               priority
-              style={{ width: '100%', maxWidth: 540, borderRadius: 14, boxShadow: '0 20px 44px rgba(0,0,0,0.24)' }}
+              unoptimized
+              className="home-hero-image"
             />
           </div>
         </div>

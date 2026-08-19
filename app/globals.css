@@ -84,6 +84,50 @@ button, input, select, textarea { font: inherit; }
 .hero p { color: rgba(255, 255, 255, 0.78); }
 .hero-split { display: flex; flex-wrap: wrap; gap: 44px; align-items: center; }
 .hero-split > * { flex: 1 1 360px; min-width: 0; }
+.home-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(300px, 36vw, 500px);
+  isolation: isolate;
+}
+.home-hero-art::before {
+  content: '';
+  position: absolute;
+  inset: -10% -8%;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at center, rgba(232, 239, 253, 0.46) 0%, rgba(157, 188, 245, 0.2) 48%, transparent 76%),
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, transparent 58%);
+  filter: blur(30px);
+}
+.home-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(232, 239, 253, 0.34) 0%, rgba(51, 85, 159, 0.1) 52%, transparent 74%);
+  filter: blur(18px);
+}
+.home-hero-image {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1448 / 1086;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  filter: drop-shadow(0 24px 42px rgba(0, 0, 0, 0.16));
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 8%, #000 24%, #000 76%, rgba(0, 0, 0, 0.35) 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.32) 10%, #000 25%, #000 75%, rgba(0, 0, 0, 0.32) 90%, transparent 100%),
+    radial-gradient(ellipse at center, #000 42%, rgba(0, 0, 0, 0.62) 66%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 8%, #000 24%, #000 76%, rgba(0, 0, 0, 0.35) 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.32) 10%, #000 25%, #000 75%, rgba(0, 0, 0, 0.32) 90%, transparent 100%),
+    radial-gradient(ellipse at center, #000 42%, rgba(0, 0, 0, 0.62) 66%, transparent 100%);
+  mask-composite: intersect;
+}
 .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #9dbcf5; margin: 0 0 12px; }
 
 /* ---------- chips ---------- */
@@ -211,4 +255,6 @@ button, input, select, textarea { font: inherit; }
   .detail-side { max-width: none; }
   .saved-layout { flex-direction: column-reverse; }
   .saved-summary { max-width: none; width: 100%; }
+  .home-hero-art { min-height: auto; }
+  .home-hero-image { width: min(100%, 420px); }
 }
