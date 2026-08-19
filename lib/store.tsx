@@ -3,12 +3,22 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
 import { BASE_SKILLS } from './jobs';
 
-export type Status = 'Not applied' | 'Applied' | 'Rejected';
+export type JobState = 'SAVED' | 'APPLIED' | 'REJECTED' | 'ACCEPTED' | 'DECLINED';
+
+export const JOB_STATES: JobState[] = ['SAVED', 'APPLIED', 'REJECTED', 'ACCEPTED', 'DECLINED'];
+
+export const JOB_STATE_LABELS: Record<JobState, string> = {
+  SAVED: 'Saved',
+  APPLIED: 'Applied',
+  REJECTED: 'Rejected',
+  ACCEPTED: 'Accepted',
+  DECLINED: 'Declined',
+};
 
 type State = {
   loggedIn: boolean;
   skills: string[];
-  saved: Record<string, Status>;
+  saved: Record<string, JobState>;
   ratings: Record<string, number>;
   photo: string | null;
 };
@@ -18,7 +28,7 @@ type Api = State & {
   logIn: () => void;
   logOut: () => void;
   toggleSave: (id: string) => void;
-  setStatus: (id: string, status: Status) => void;
+  setStatus: (id: string, status: JobState) => void;
   addSkill: (skill: string) => void;
   removeSkill: (skill: string) => void;
   toggleSkill: (skill: string) => void;
@@ -33,10 +43,24 @@ const KEY = 'jobmatch.state.v1';
 const initial: State = {
   loggedIn: false,
   skills: BASE_SKILLS,
-  saved: { j2: 'Applied' },
+  saved: { j2: 'APPLIED' },
   ratings: {},
   photo: null,
 };
+
+function normalizeJobState(value: unknown): JobState {
+  if (typeof value === 'string' && JOB_STATES.includes(value as JobState)) return value as JobState;
+  if (value === 'Applied') return 'APPLIED';
+  if (value === 'Rejected') return 'REJECTED';
+  return 'SAVED';
+}
+
+function normalizeState(next: State): State {
+  return {
+    ...next,
+    saved: Object.fromEntries(Object.entries(next.saved ?? {}).map(([id, status]) => [id, normalizeJobState(status)])),
+  };
+}
 
 const Ctx = createContext<Api | null>(null);
 
@@ -47,7 +71,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(KEY);
-      if (raw) setState((s) => ({ ...s, ...JSON.parse(raw) }));
+      if (raw) setState((s) => normalizeState({ ...s, ...JSON.parse(raw) }));
     } catch {
       /* ignore */
     } finally {
@@ -75,7 +99,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setState((s) => {
           const saved = { ...s.saved };
           if (saved[id]) delete saved[id];
-          else saved[id] = 'Not applied';
+          else saved[id] = 'SAVED';
           return { ...s, saved };
         }),
       setStatus: (id, status) => setState((s) => ({ ...s, saved: { ...s.saved, [id]: status } })),

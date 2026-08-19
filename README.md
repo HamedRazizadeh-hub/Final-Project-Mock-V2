@@ -59,7 +59,8 @@ integrity hashes.)
   the seeded distribution in `lib/jobs.ts`.
 - **Resume → Profile** — the wizard and the CV upload both write skills into
   the same profile state that drives matching.
-- **Application status** — Not applied / Applied / Rejected, shown in Saved.
+- **Application status** - backend-aligned job states: Saved / Applied /
+  Rejected / Accepted / Declined, shown in Saved and Job Details.
 
 ## Components
 

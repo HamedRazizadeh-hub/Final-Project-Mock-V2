@@ -147,6 +147,15 @@ button, input, select, textarea { font: inherit; }
 }
 .job-body { flex: 1 1 220px; min-width: 0; }
 .job-side { flex: 0 0 auto; display: grid; gap: 10px; justify-items: end; }
+.saved-layout { align-items: flex-start; }
+.saved-summary { flex: 1 1 220px; max-width: 280px; }
+.summary-row {
+  width: 100%; border: 1px solid transparent; background: transparent; color: var(--ink);
+  border-radius: 6px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; text-align: left;
+}
+.summary-row:hover, .summary-row[aria-pressed='true'] { background: var(--blue-tint); border-color: #d3e0f8; color: var(--navy-2); }
+.summary-row strong { font-family: 'Roboto Condensed', sans-serif; color: var(--navy); }
 
 /* ---------- rating ---------- */
 .star-btn {
@@ -200,4 +209,6 @@ button, input, select, textarea { font: inherit; }
   h1 { font-size: 28px; }
   .split-side { max-width: none; }
   .detail-side { max-width: none; }
+  .saved-layout { flex-direction: column-reverse; }
+  .saved-summary { max-width: none; width: 100%; }
 }

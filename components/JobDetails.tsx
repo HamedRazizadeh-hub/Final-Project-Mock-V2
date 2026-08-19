@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import ApplicationStatus from '@/components/ApplicationStatus';
 import MatchSummary from '@/components/MatchSummary';
 import RatingPanel from '@/components/RatingPanel';
 import { getJob } from '@/lib/jobs';
@@ -108,6 +109,13 @@ export default function JobDetails({ id }: { id: string }) {
               Listing verified this week. Applications go directly to {job.company}.
             </p>
           </section>
+
+          {loggedIn && saved[job.id] ? (
+            <section className="card">
+              <h2 style={{ marginBottom: 10 }}>Application status</h2>
+              <ApplicationStatus value={saved[job.id]} onChange={(status) => setStatus(job.id, status)} />
+            </section>
+          ) : null}
         </aside>
       </section>
 
@@ -121,7 +129,7 @@ export default function JobDetails({ id }: { id: string }) {
                 className="btn btn-green btn-block"
                 onClick={() => {
                   if (!saved[job.id]) toggleSave(job.id);
-                  setStatus(job.id, 'Applied');
+                  setStatus(job.id, 'APPLIED');
                   setAskApply(false);
                   router.push('/saved');
                 }}

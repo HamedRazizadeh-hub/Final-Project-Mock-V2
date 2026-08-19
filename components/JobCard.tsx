@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Job } from '@/lib/jobs';
 import { ratingFor, scoreJob } from '@/lib/match';
-import { useApp } from '@/lib/store';
+import { JOB_STATE_LABELS, useApp } from '@/lib/store';
 
 export default function JobCard({ job }: { job: Job }) {
   const { loggedIn, skills, saved, toggleSave, ratings } = useApp();
@@ -45,6 +45,7 @@ export default function JobCard({ job }: { job: Job }) {
             See your match
           </Link>
         )}
+        {isSaved ? <span className="chip chip-blue">{JOB_STATE_LABELS[saved[job.id]]}</span> : null}
         <div className="row" style={{ gap: 8 }}>
           {loggedIn ? (
             <button
