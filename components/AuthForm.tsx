@@ -32,8 +32,8 @@ export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         >
           {isRegister ? <label className="field">Full name<input defaultValue={PROFILE.name} /></label> : null}
           <label className="field">Email<input type="email" defaultValue={PROFILE.email} /></label>
-          <label className="field">Password<input type="password" defaultValue="password" /></label>
-          {isRegister ? <label className="field">Confirm password<input type="password" defaultValue="password" /></label> : null}
+          <label className="field">Password<input type="password" /></label>
+          {isRegister ? <label className="field">Confirm password<input type="password" /></label> : null}
           <button type="submit" className="btn btn-primary btn-lg btn-block">
             {isRegister ? 'Create account' : 'Log in'}
           </button>
@@ -54,7 +54,7 @@ export default function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           </span>
           <span style={{ flex: '1 1 140px' }}>
             <span style={{ display: 'block', fontWeight: 600, color: 'var(--navy)' }}>Your best match today</span>
-            <span className="muted" style={{ display: 'block', fontSize: 13 }}>Frontend Engineer · Utrecht</span>
+            <span className="muted" style={{ display: 'block', fontSize: 13 }}>Frontend Engineer - Utrecht</span>
           </span>
         </div>
         <div style={{ background: '#fff', borderRadius: 12, padding: 14, display: 'flex', gap: 8, flexWrap: 'wrap' }}>

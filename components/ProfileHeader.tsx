@@ -34,8 +34,8 @@ export default function ProfileHeader({ editing, onToggleEdit }: { editing: bool
           </div>
         </div>
         <div className="stack" style={{ gap: 8, flex: '0 0 auto', justifyItems: 'end' }}>
-          <button className="btn btn-light" onClick={onToggleEdit}>{editing ? 'Done editing' : 'Edit Profile'}</button>
-          <p style={{ margin: 0, fontSize: 13, color: 'rgba(255,255,255,0.72)' }}>Profile strength {strength}%</p>
+          <button className="btn btn-light" onClick={onToggleEdit}>{editing ? 'Done editing' : 'Edit Match Profile'}</button>
+          <p style={{ margin: 0, fontSize: 13, color: 'rgba(255,255,255,0.72)' }}>Match Profile strength {strength}%</p>
         </div>
       </div>
     </section>

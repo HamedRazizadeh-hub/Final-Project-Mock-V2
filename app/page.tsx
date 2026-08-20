@@ -2,10 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useApp } from '@/lib/store';
 
 export default function HomePage() {
   const { loggedIn } = useApp();
+  const router = useRouter();
+  const [query, setQuery] = useState('');
 
   return (
     <>
@@ -19,10 +23,25 @@ export default function HomePage() {
             <p style={{ fontSize: 19, maxWidth: '40ch', margin: '0 0 34px' }}>
               And know which ones are worth your time.
             </p>
-            <div className="row" style={{ gap: 12, alignItems: 'center' }}>
-              <Link href="/jobs" className="btn btn-primary btn-lg">
+            <form
+              className="row hero-search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                router.push(query.trim() ? `/jobs?q=${encodeURIComponent(query.trim())}` : '/jobs');
+              }}
+            >
+              <input
+                type="search"
+                aria-label="Job title, keyword or skill"
+                placeholder="Job title, keyword or skill"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              <button type="submit" className="btn btn-primary btn-lg">
                 Search Jobs
-              </Link>
+              </button>
+            </form>
+            <div className="row" style={{ gap: 12, alignItems: 'center', marginTop: 12 }}>
               {loggedIn ? (
                 <Link href="/resume" className="btn btn-ghost btn-lg">
                   Build My Resume

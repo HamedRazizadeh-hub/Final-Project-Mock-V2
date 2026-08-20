@@ -136,7 +136,11 @@ export const PROFILE = {
   city: 'Utrecht, Netherlands',
   about:
     'Frontend developer with four years building product interfaces in React. Looking for a hybrid senior role in or around Utrecht.',
-  languages: ['Persian — Native', 'English — Fluent', 'Dutch — Basic'],
+  targetRoles: ['Frontend Developer', 'React Developer', 'UI Developer'],
+  preferredCities: ['Utrecht', 'Amsterdam', 'Rotterdam'],
   preferred: ['Hybrid', 'Remote'],
-  cv: 'hamed-razizadeh-cv.pdf · updated this week',
+  employment: ['Full-time', 'Contract'],
+  experienceYears: 4,
+  salary: 'EUR 58k minimum',
+  visa: 'No visa sponsorship needed',
 };

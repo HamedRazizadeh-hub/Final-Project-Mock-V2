@@ -25,40 +25,57 @@ export default function MatchSummary({ job }: { job: Job }) {
             {score.label}
           </p>
           <p className="muted" style={{ margin: '2px 0 0', fontSize: 13 }}>
-            {score.have.length} of {job.req.length} required skills
+            Match based on available job information.
           </p>
         </div>
       </div>
 
-      <p style={{ margin: '0 0 8px', fontSize: 12, fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase', color: '#065f46' }}>
-        You match
-      </p>
-      <div className="row" style={{ gap: 6, marginBottom: 14 }}>
-        {score.have.map((h) => (
-          <span key={h} className="chip chip-have">✓ {h}</span>
+      <h2 style={{ marginBottom: 8 }}>Why this matches</h2>
+      <ul style={{ margin: '0 0 14px', paddingLeft: 18, display: 'grid', gap: 6, color: '#3d4657' }}>
+        {score.availableFactors.map((factor) => (
+          <li key={factor}>{factor}</li>
         ))}
-      </div>
+      </ul>
+
+      {score.have.length > 0 ? (
+        <div className="row" style={{ gap: 6, marginBottom: 14 }}>
+          {score.have.map((skill) => (
+            <span key={skill} className="chip chip-have">Matched: {skill}</span>
+          ))}
+        </div>
+      ) : null}
 
       {score.missing.length > 0 ? (
         <>
           <p style={{ margin: '0 0 8px', fontSize: 12, fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase', color: '#92400e' }}>
-            Missing — tap to add to your profile
+            Missing skills
           </p>
           <div className="row" style={{ gap: 6 }}>
-            {score.missing.map((m) => (
-              <button key={m} className="chip chip-missing" onClick={() => addSkill(m)}>
-                + {m}
+            {score.missing.map((skill) => (
+              <button key={skill} className="chip chip-missing" onClick={() => addSkill(skill)}>
+                Add {skill}
               </button>
             ))}
           </div>
         </>
       ) : null}
 
+      {score.considerations.length > 0 ? (
+        <>
+          <h2 style={{ margin: '16px 0 8px' }}>Things to consider</h2>
+          <ul style={{ margin: 0, paddingLeft: 18, display: 'grid', gap: 6, color: '#4a5361' }}>
+            {score.considerations.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+
       <details style={{ marginTop: 16 }}>
         <summary style={{ cursor: 'pointer', fontWeight: 500, color: 'var(--navy)' }}>Why this match?</summary>
         <p className="muted" style={{ margin: '10px 0 0', fontSize: 14 }}>
-          You cover {score.have.length} of {job.req.length} required skills for this role at {job.company}. Adding a
-          missing skill to your profile updates this score immediately.
+          This mock score uses structured Match Profile data and the listing fields that are available. Missing listing
+          details are shown as unknown rather than counted against you.
         </p>
       </details>
 

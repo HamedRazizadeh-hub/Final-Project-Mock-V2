@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { Level, WorkType } from '@/lib/jobs';
+import { EmploymentType, Level, WorkType } from '@/lib/jobs';
 
 export type Filters = {
   query: string;
   city: string;
   workType: WorkType[];
+  employmentType: EmploymentType | 'Any type';
   level: Level | 'All levels';
   posted: 'Any time' | 'Last 24 hours' | 'Last 7 days';
   sort: 'Best match' | 'Newest';
@@ -16,13 +17,15 @@ export const EMPTY_FILTERS: Filters = {
   query: '',
   city: 'All cities',
   workType: [],
+  employmentType: 'Any type',
   level: 'All levels',
   posted: 'Any time',
   sort: 'Best match',
 };
 
-const CITIES = ['All cities', 'Amsterdam', 'Utrecht', 'Rotterdam'];
+const CITIES = ['All cities', 'Amsterdam', 'Utrecht', 'Rotterdam', 'Eindhoven', 'Den Haag', 'Groningen', 'Tilburg', 'Maastricht'];
 const WORK_TYPES: WorkType[] = ['Remote', 'Hybrid', 'On-site'];
+const EMPLOYMENT_TYPES: (EmploymentType | 'Any type')[] = ['Any type', 'Full-time', 'Part-time', 'Contract'];
 const LEVELS: (Level | 'All levels')[] = ['All levels', 'Junior', 'Mid', 'Senior'];
 
 export default function FilterPanel({
@@ -73,6 +76,14 @@ export default function FilterPanel({
 
       {open ? (
         <div style={{ borderTop: '1px solid #eef2f7', paddingTop: 14, display: 'grid', gap: 14 }}>
+          <label className="field">
+            Employment type
+            <select value={filters.employmentType} onChange={(e) => set('employmentType', e.target.value as Filters['employmentType'])}>
+              {EMPLOYMENT_TYPES.map((type) => (
+                <option key={type} value={type}>{type}</option>
+              ))}
+            </select>
+          </label>
           <label className="field">
             Experience level
             <select value={filters.level} onChange={(e) => set('level', e.target.value as Filters['level'])}>

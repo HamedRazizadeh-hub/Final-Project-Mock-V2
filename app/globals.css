@@ -71,7 +71,7 @@ button, input, select, textarea { font: inherit; }
 .link-btn { border: none; background: none; color: var(--blue); font-size: 14px; font-weight: 600; cursor: pointer; padding: 6px 0; }
 
 /* ---------- surfaces ---------- */
-.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: 0 12px 28px rgba(19, 26, 43, 0.06); }
 .card-blue { background: var(--blue-tint); border-color: #d3e0f8; }
 .card-green { background: var(--green-tint); border-color: var(--green-border); }
 .card-lav { background: var(--lav); border-color: var(--lav-border); }
@@ -84,6 +84,17 @@ button, input, select, textarea { font: inherit; }
 .hero p { color: rgba(255, 255, 255, 0.78); }
 .hero-split { display: flex; flex-wrap: wrap; gap: 44px; align-items: center; }
 .hero-split > * { flex: 1 1 360px; min-width: 0; }
+.hero-search { gap: 10px; max-width: 620px; align-items: center; }
+.hero-search input {
+  flex: 1 1 260px;
+  height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  font-size: 15px;
+}
 .home-hero-art {
   position: relative;
   display: grid;
@@ -145,6 +156,9 @@ button, input, select, textarea { font: inherit; }
 }
 .pill[aria-pressed='true'] { background: var(--blue-tint); color: var(--navy-2); border-color: #a9c4ee; }
 .badge { padding: 6px 12px; border-radius: 9999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.freshness-fresh { background: var(--green-tint); color: #065f46; border: 1px solid var(--green-border); }
+.freshness-watch { background: #fef3c7; color: #92400e; border: 1px solid #f5dfa0; }
+.freshness-old { background: #f6f7f9; color: #4b5563; border: 1px solid #e5e7eb; }
 
 /* ---------- forms ---------- */
 .field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #374151; }
@@ -161,6 +175,19 @@ button, input, select, textarea { font: inherit; }
 .split-main { flex: 5 1 460px; min-width: 0; }
 .detail-main { flex: 3 1 420px; min-width: 0; }
 .detail-side { flex: 1 1 300px; max-width: 360px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.detail-grid p { margin: 0; display: grid; gap: 3px; }
+.detail-grid strong { color: var(--navy); font-size: 13px; }
+.detail-grid span { color: var(--muted); }
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
 
 /* ---------- navbar ---------- */
 .nav {
@@ -183,6 +210,7 @@ button, input, select, textarea { font: inherit; }
   background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--blue);
   border-radius: var(--radius); padding: 18px;
   display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start;
+  box-shadow: 0 12px 24px rgba(19, 26, 43, 0.06);
 }
 .job-logo {
   width: 46px; height: 46px; flex: 0 0 46px; border-radius: 10px;

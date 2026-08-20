@@ -3,11 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ResumeWizard from '@/components/ResumeWizard';
-import UploadCv from '@/components/UploadCv';
 import { useApp } from '@/lib/store';
 
 export default function ResumePage() {
-  const [mode, setMode] = useState<'hub' | 'build' | 'upload'>('hub');
+  const [mode, setMode] = useState<'hub' | 'build'>('hub');
   const router = useRouter();
   const { hydrated, loggedIn, strength } = useApp();
 
@@ -18,27 +17,22 @@ export default function ResumePage() {
   if (!hydrated || !loggedIn) return null;
 
   if (mode === 'build') return <ResumeWizard onExit={() => setMode('hub')} />;
-  if (mode === 'upload') return <UploadCv onExit={() => setMode('hub')} />;
 
   return (
     <section className="hero">
       <div className="wrap hero-split" style={{ paddingTop: 48, paddingBottom: 44 }}>
         <div>
-          <h1 style={{ fontSize: 38, marginBottom: 12 }}>Create a resume that represents you.</h1>
-          <p style={{ margin: '0 0 28px', fontSize: 17 }}>Build one step by step or upload your existing CV.</p>
+          <p className="eyebrow">Optional</p>
+          <h1 style={{ fontSize: 38, marginBottom: 12 }}>Build a Resume from your profile.</h1>
+          <p style={{ margin: '0 0 28px', fontSize: 17 }}>
+            Your Match Profile helps us match you with jobs. If you want, turn it into a resume for external applications.
+          </p>
           <div className="stack" style={{ gap: 12, maxWidth: 470 }}>
             <button className="choice" onClick={() => setMode('build')}>
               <span className="choice-icon" style={{ background: 'var(--blue-tint)', color: 'var(--blue)', fontFamily: "'Roboto Condensed', sans-serif", fontWeight: 700, fontSize: 18 }}>1</span>
               <span>
-                <span className="choice-title" style={{ display: 'block' }}>Build a Resume</span>
-                <span className="muted" style={{ display: 'block', fontSize: 14 }}>Six short steps. A few fields at a time.</span>
-              </span>
-            </button>
-            <button className="choice" onClick={() => setMode('upload')}>
-              <span className="choice-icon" style={{ background: 'var(--green-tint)', color: 'var(--green)', fontSize: 20 }}>↑</span>
-              <span>
-                <span className="choice-title" style={{ display: 'block' }}>Upload My CV</span>
-                <span className="muted" style={{ display: 'block', fontSize: 14 }}>We fill in what we can. You review it.</span>
+                <span className="choice-title" style={{ display: 'block' }}>Build a Resume - Optional</span>
+                <span className="muted" style={{ display: 'block', fontSize: 14 }}>Use profile details, add experience and education, then preview.</span>
               </span>
             </button>
           </div>
@@ -64,7 +58,7 @@ export default function ResumePage() {
               <span style={{ background: 'var(--lav)', height: 20, width: 62, borderRadius: 4 }} />
             </div>
             <div className="progress"><span style={{ width: `${strength}%`, background: 'var(--green)' }} /></div>
-            <p className="muted" style={{ margin: '8px 0 0', fontSize: 12 }}>Profile strength {strength}%</p>
+            <p className="muted" style={{ margin: '8px 0 0', fontSize: 12 }}>Match Profile strength {strength}%</p>
           </div>
         </div>
       </div>
